@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giulio d&#39;Angelantonio</title>
-<meta name="description" content="Giulio d'Angelantonio. Engineer, innovator, designer. Innovation Design Engineering at Imperial College London and the Royal College of Art.">
+<meta name="description" content="Giulio d'Angelantonio. Engineer and designer. Civil engineering at Politecnico di Milano; Innovation Design Engineering at Imperial College London and the Royal College of Art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,6 +80,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .tohome svg{animation-name:nudgeL}
 @keyframes nudgeL{0%,60%,100%{transform:none}30%{transform:translateX(-4px)}}
 @media(max-width:760px){.toabout{top:18px;right:16px}.toabout.tohome{left:16px}}
+.intro .schools{margin:10px 0 0;opacity:0;animation:fade 1s 1s var(--ease) forwards}
 .intro .kick{margin:12px 0 0;max-width:32ch;opacity:0;animation:fade 1s 1.1s var(--ease) forwards}
 .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding-bottom:.22em;margin-bottom:-.22em}
 .c{display:inline-block;will-change:transform}
@@ -140,7 +141,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
   <script>document.getElementById('toAbout').addEventListener('click',()=>{const b=[...document.querySelectorAll('.idx button')].find(x=>/about/i.test(x.textContent));if(b){b.click();return}const h=document.documentElement.scrollHeight-innerHeight;window.scrollTo({top:h,behavior:'smooth'})});</script>
   <div>
     <h1 class="name split">Giulio d'Angelantonio</h1>
-    <p class="role">Engineer, designer and innovator</p>
+    <p class="role">Engineer and designer</p>
+    <p class="schools tiny">Politecnico di Milano · Imperial College London · Royal College of Art</p>
   </div>
   <div id="projects">
     
