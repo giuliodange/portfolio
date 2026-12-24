@@ -216,8 +216,9 @@ html.noblend .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:normal!important;col
   <figure class="portrait"><img src="me.webp" alt="Portrait of Giulio d'Angelantonio"></figure>
   <div>
     <p class="tiny" style="margin:0 0 18px">About</p>
-    <h2>Hi, I'm Giulio.</h2>
-    <p class="lede">I am on the Innovation Design Engineering double master's at the Royal College of Art and Imperial College London, after a degree in civil engineering at Politecnico di Milano that gave me a strong technical background. I want to work on wicked problems that are urgent and scalable, where acting now matters and a good solution can reach millions: climate and biodiversity, mental wellbeing, the biology of ageing. I help teams find the problem worth solving and keep the effort on what matters. I learn fast, connect fields that seem unrelated, prototype compulsively and believe that positive, motivated teams go further.</p>
+    <h2>Ciao, I'm Giulio.</h2>
+    <p class="lede">I am on the Innovation Design Engineering double master's at the Royal College of Art and Imperial College London, after a degree in civil engineering at Politecnico di Milano that gave me a strong technical background.</p>
+    <p class="lede" style="margin-top:12px">I want to work on wicked problems that are urgent and scalable, where acting now matters and a good solution can reach millions: climate and biodiversity, mental wellbeing, the biology of ageing. I like to help teams find the problem worth solving and keep the effort on what matters. I strive to learn fast, connect fields that seem unrelated and prototype compulsively, and I believe that positive, motivated teams go further.</p>
   </div>
 </section>
 
@@ -325,6 +326,9 @@ html.noblend .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:normal!important;col
 .phero .pci.lg img{width:min(75px,100%);max-height:none}
 .pci.lg .pi{position:static;margin:22px auto 0;width:60px;height:60px}
 .pci.lg .pi svg{width:22px;height:22px;margin-left:3px}
+
+/* rounded corners on every rectangular picture */
+.proj :is(.figs,.strip,.res,.nodes,.stk) img:not([class^="lg-"]),.phero .pci:not(.lg) img,.pci video,.pci iframe,.vid .vplay,.vid iframe,.fold .im img,.lb img{border-radius:12px}
 /* logo covers: a visible cue that the cover is a video */
 .pci .pwatch{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:99px;background:rgba(237,237,237,.92);color:#2d2e33;font:600 12.5px/1 "Hanken Grotesk",sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 .pci .pwatch svg{width:12px;height:12px}
@@ -706,7 +710,7 @@ const PROJECTS = [
         figs:[{src:"projects/floods/hecms.jpg", cap:"Pseudo-distributed model in HEC-HMS: six sub-basins routed to the outlet."},{src:"projects/floods/hydrograph-c.jpg", cap:"Outflow at the outlet, 100-year storm: peak 1,243 m³/s at 07:15. Solid line: outlet; dotted: sub-basin 6 alone."}], cols:"1fr 1fr", row:true}
      ]},
    text:"Flood risk read from the ground up: drainage and flow paths derived from elevation data, then extreme-rainfall statistics to estimate discharge. Midway through, the October 2024 floods hit Valencia, where I was on exchange and volunteered in the clean-up."},
-  {title:"Rebuild Mayotte", year:"2025", where:"Eckersley O'Callaghan", tags:["Structures","Parametric","Bamboo"], img:"projects/mayotte/thumb-b.webp", imgFit:"contain", imgScale:.9, color:"#2e5232", line:"#d3e0ca",
+  {title:"Rebuild Mayotte", year:"2025", where:"Eckersley O'Callaghan", tags:["Structures","Parametric","Bamboo"], img:"projects/mayotte/thumb-b.webp", imgFit:"contain", imgScale:.9, color:"#2e5232", line:"#14873a",
    page:{
      cover:"projects/mayotte/cover-x.webp", coverCap:"Bamboo hangar, elliptical section with asymmetric taper.",
      lead:"A bamboo hangar for community and construction activities in Mayotte, a French island in the Indian Ocean between Madagascar and Mozambique, after Cyclone Chido. It uses local bamboo, standard connection parts and a building sequence that needs no scaffolding.",
@@ -735,7 +739,7 @@ const PROJECTS = [
         figs:[{src:"projects/mayotte/sequence-w.webp", cap:"Construction sequence in nine steps.", wide:true}]}
      ]},
    text:"After Cyclone Chido, a bamboo hangar for Mayotte built from local resources and without scaffolding. I built the parametric model, chose the height to span ratio from wind pressure coefficients, checked the bamboo arches in Karamba3D, worked on the connections and drew the construction sequence."},
-  {title:"Voice of Trees", year:"2025", where:"Personal project", tags:["Sound","Python","Data"], img:"projects/trees/oak-rings.webp", imgFit:"contain", imgScale:.86, color:"#5a3a22", line:"#ffffff",
+  {title:"Voice of Trees", year:"2025", where:"Personal project", tags:["Sound","Python","Data"], img:"projects/trees/oak-rings.webp", imgFit:"contain", imgScale:.86, color:"#5a3a22", line:"#b8460b",
    page:{
      simFirst:true, heroIn:true, cover:"projects/trees/oak-rings.webp", coverCap:"Oak section with two piths, ten rings traced.",
      lead:"A personal project, taken from first idea to sound. It reads tree sections as physical records: the concentric growth rings become sound waves, combined as if they were analog audio tracks. Through custom Python code, the geometry of each tree becomes its own synthetic voice.",
@@ -757,7 +761,7 @@ const PROJECTS = [
         list:[["Environmental time archive","Decades of growth compressed into sound, so long-term environmental change can be heard at once."],["Sound-to-tree encoding","The system run in reverse, encoding audio into tree-like structures."],["Giving voice to lost trees","Growth data from felled trees turned into sound, to document and fight deforestation."],["Sound design","Working with sound designers on voices that feel more balanced and human."],["Automation and machine learning","Detecting rings and measuring them from photographs, to scale the system without changing its logic."]]}
      ]},
    text:"Can a tree be read like a vinyl record? Each growth ring becomes a sine wave: its thickness sets the frequency, its position the amplitude, its irregularities the phase. Summed in custom Python code, a tree's growth history becomes its own voice."},
-  {title:"Cluny Abbey", year:"2025", where:"Eckersley O'Callaghan", tags:["Structures","Parametric","Heritage"], img:"projects/cluny/plan-thumb.webp", imgFit:"contain", imgScale:.86, color:"#3b3463", line:"#a9733f",
+  {title:"Cluny Abbey", year:"2025", where:"Eckersley O'Callaghan", tags:["Structures","Parametric","Heritage"], img:"projects/cluny/plan-thumb.webp", imgFit:"contain", imgScale:.86, color:"#3b3463", line:"#8f4514",
    page:{
      cover:"projects/cluny/model-persp.webp", coverCap:"Perspective of the full structure on the site.",
      lead:"A lightweight structure of steel trusses and carbon-fibre columns that redraws the volume of the lost abbey church of Cluny without rebuilding it. Over 100 m long and 18 m high.",
@@ -781,7 +785,7 @@ const PROJECTS = [
      ]},
    text:"The abbey church of Cluny was the largest in Europe, but only one tower survives. With Eckersley O'Callaghan, a structure of steel trusses and carbon-fibre columns, over 100 m long and 18 m high, redraws its volume without rebuilding it. I built the parametric model, ran the wind analysis of the critical zones and designed the connections."},
   
-{title:"cycleSOS", year:"2026", where:"IDE, Imperial College London & RCA", tags:["Safety","Mobility","Electronics"], img:"projects/cyclesos/exploded.webp", imgScale:.83, imgFit:"contain", color:"#3d4a10", line:"#c6f000",
+{title:"cycleSOS", year:"2026", where:"IDE, Imperial College London & RCA", tags:["Safety","Mobility","Electronics"], img:"projects/cyclesos/exploded.webp", imgScale:.83, imgFit:"contain", color:"#3d4a10", line:"#3a9e00",
    text:"An SOS button for shared e-bikes that sets off the bike's alarm and lights, with a companion app that routes pedestrians along the safest streets.",
    page:{
      logos:["imperial","rca"],
