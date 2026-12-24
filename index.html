@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<script>/* Safari blends text against a blank layer, so there the text keeps its own colour */if(/^((?!chrome|chromium|crios|edg|android).)*safari/i.test(navigator.userAgent))document.documentElement.classList.add("noblend");</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,6 +137,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .fold h3{font-size:clamp(28px,2.6vw,44px);margin:6px 0 12px}
 .fold .tiny{color:rgba(237,237,237,.7);text-shadow:none;margin:0}
 .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:difference;color:#fff}
+/* Safari: no blending, plain ink on the paper, light text on the dark pages */
+html.noblend .tbg{display:none}
+html.noblend .view :is(h1,h2,h3,p,dt,dd,figcaption,.tiny,.role,.kick,.toabout,.cvg b,.copied):not(.social *){mix-blend-mode:normal!important;color:var(--ink)!important}
+html.noblend .view :is(h1,h2,h3,p,dt,dd,.tiny) :is(.tiny,b,span,a){color:inherit!important}
+html.noblend .view .tiny{color:var(--soft)!important}
+html.noblend .proj :is(h1,h2,h3,p,dt,dd,figcaption,li,summary,.tiny,.plinks a){mix-blend-mode:normal!important;color:#ededed!important}
+html.noblend .proj .tiny{color:rgba(237,237,237,.7)!important}
+html.noblend .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:normal!important;color:#ededed!important}
+
 .fold .cta{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid rgba(237,237,237,.45);border-radius:99px;font-size:13px;color:#ededed}
 .fold .d{margin:0 0 12px;font-size:13px;line-height:1.55;max-width:52ch;color:rgba(237,237,237,.92)}
 @media (hover:none),(pointer:coarse),(max-width:760px){.fold{display:none}}
