@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<script>/* Safari blends text against a blank layer, so there the text keeps its own colour */if(/^((?!chrome|chromium|crios|edg|android).)*safari/i.test(navigator.userAgent))document.documentElement.classList.add("noblend");</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,11 +54,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .mail svg{width:15px;height:15px}
 .view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:1}
 .track{display:flex;height:100%;width:max-content;will-change:transform}
-/* a copy of the wall inside the strip, so the text can blend with the line: white + difference reads as dark ink on the paper and as the complement of the line where they cross */
-.tbg{position:absolute;left:0;top:-6svh;width:135vw;height:112svh;background:#dcdcdc url(bg5.jpg) left center/cover no-repeat;z-index:-1;pointer-events:none;transform-origin:0 56svh}
-.view :is(h1,h2,h3,p,dt,dd,figcaption,.tiny,.role,.kick,.toabout,.cvg b,.copied):not(.social *){mix-blend-mode:difference;color:#fff;text-shadow:none}
-.view :is(h1,h2,h3,p,dt,dd,.tiny) :is(.tiny,b,span,a){color:#fff}
-@media (hover:none),(pointer:coarse),(max-width:760px){.tbg{display:none}.view :is(h1,h2,h3,p,dt,dd,figcaption,.tiny,.role,.kick,.toabout,.cvg b,.copied):not(.social *){mix-blend-mode:normal;color:var(--ink)}.view :is(h1,h2,h3,p,dt,dd,.tiny) :is(.tiny,b,span,a){color:inherit}}
 .panel{height:100%;position:relative;padding:76px max(5vw,20px) 100px}
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 
@@ -71,7 +65,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 
 
 <main class="view" id="view">
-<div class="track" id="track"><div class="tbg" id="tbg" aria-hidden="true"></div>
+<div class="track" id="track">
 
 <style>
 .intro{width:max(100vw,1040px);display:grid;grid-template-columns:minmax(0,min(48vw,760px));gap:clamp(22px,4svh,44px);align-content:center}
@@ -136,15 +130,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .fold .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fold h3{font-size:clamp(28px,2.6vw,44px);margin:6px 0 12px}
 .fold .tiny{color:rgba(237,237,237,.7);text-shadow:none;margin:0}
-.fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:difference;color:#fff}
-/* Safari: no blending, plain ink on the paper, light text on the dark pages */
-html.noblend .tbg{display:none}
-html.noblend .view :is(h1,h2,h3,p,dt,dd,figcaption,.tiny,.role,.kick,.toabout,.cvg b,.copied):not(.social *){mix-blend-mode:normal!important;color:var(--ink)!important}
-html.noblend .view :is(h1,h2,h3,p,dt,dd,.tiny) :is(.tiny,b,span,a){color:inherit!important}
-html.noblend .view .tiny{color:var(--soft)!important}
-html.noblend .proj :is(h1,h2,h3,p,dt,dd,figcaption,li,summary,.tiny,.plinks a){mix-blend-mode:normal!important;color:#ededed!important}
-html.noblend .proj .tiny{color:rgba(237,237,237,.7)!important}
-html.noblend .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:normal!important;color:#ededed!important}
 
 .fold .cta{display:inline-block;margin:14px 0 0;padding:8px 14px;border:1px solid rgba(237,237,237,.45);border-radius:99px;font-size:13px;color:#ededed}
 .fold .d{margin:0 0 12px;font-size:13px;line-height:1.55;max-width:52ch;color:rgba(237,237,237,.92)}
@@ -397,12 +382,6 @@ html.noblend .fold .in :is(h3,.tiny,.d,.cta){mix-blend-mode:normal!important;col
 /* the coloured line stays in the background of project pages, so it does not cross the text at full strength */
 /* the line stays at full strength; a soft dark halo around each letter keeps the text legible where it crosses */
 .proj{--halo:0 0 1px rgba(36,37,41,.95),0 0 4px rgba(36,37,41,.95),0 0 10px rgba(36,37,41,.85),0 0 22px rgba(36,37,41,.6)}
-/* every project page: text inverts where it crosses the line, so over the line it takes the line's complementary colour */
-/* white line (Voice of Trees): text inverts only where it crosses the line, so the letters stay readable without a halo */
-.proj .pscroll{z-index:auto}
-.proj :is(h1,h2,h3,p,dt,dd,figcaption,li,summary,.tiny,.plinks a:not(:hover)):not(.tr-tip):not(.tr-tip *){mix-blend-mode:difference;color:#fff;text-shadow:none}
-/* sticky text columns would isolate the blend from the line, so on this page they scroll normally */
-.proj .psec .txt{position:static}
 .moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 22px;margin:0}
 .moods svg{width:100%;max-width:170px;height:auto;display:block;margin:0 0 10px}
 .moods dt{font:700 clamp(18px,1.4vw,22px)/1.15 "Darker Grotesque",sans-serif;letter-spacing:-.01em}
@@ -823,7 +802,7 @@ const PROJECTS = [
    text:"A motorised mirror that tracks a viewer's face and responds to their expression with rotation, tilt, surface curvature and light.",
    page:{
      logos:["imperial","rca"],
-     cover:"projects/mira/cover.jpg", youtube:"HN-6M3s8M4A", coverCap:"Click to play the demo.",
+     cover:"projects/mira/cover.jpg", youtube:"HN-6M3s8M4A", coverCap:"",
      lead:"A motorised mirror that follows the person in front of it. A camera on the head tracks the face and a classifier reads its expression. The mirror responds by rotating, tilting, bending its surface and changing colour.",
      why:"Built for the Cyber-Physical Systems module, which starts from a robot-arm kit. We replaced the arm with a new mechanism around a mirror, so the response happens inside the reflection.",
      facts:[["Where","Imperial College London\nRoyal College of Art"],["Module","Cyber-Physical Systems"],["Year","2026"],["Role","Technical lead"],["Team","Ruoxin Chen\nIndiana Gothard\nGiulio d'Angelantonio"]],
@@ -884,7 +863,7 @@ document.getElementById("list").innerHTML = PROJECTS.map((p, i) => `
 tidy(document.getElementById("track"));
 
 /* ---- Vertical scroll drives the horizontal strip ---- */
-const view = document.getElementById("view"), track = document.getElementById("track"), tbg = document.getElementById("tbg"), bg = document.getElementById("bg"), bgR = document.getElementById("bgR"), bgL = document.getElementById("bgL");
+const view = document.getElementById("view"), track = document.getElementById("track"), bg = document.getElementById("bg"), bgR = document.getElementById("bgR"), bgL = document.getElementById("bgL");
 const foldEl = document.getElementById("fold"), pgBg = [...foldEl.querySelectorAll(".pg .bg")];
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -910,8 +889,6 @@ const apply = (x, v) => {
   bg.style.filter = `brightness(${b})`;
   bgR.style.transform = bg.style.transform; bgR.style.filter = bg.style.filter;
   bgL.style.transform = bg.style.transform; bgL.style.filter = bg.style.filter;
-  /* the copy inside the strip undoes the strip's own move and skew, so it sits exactly on the wall */
-  tbg.style.transform = `translate3d(calc(${x}px - ${p * 35}vw),0,0) skewX(${-skew}deg)`; tbg.style.filter = bg.style.filter;
   pgBg.forEach(el => { el.style.transform = bg.style.transform; el.style.filter = bg.style.filter; });
   
   
@@ -1015,8 +992,6 @@ const drawFold = () => {
   cutL.style.transform = `translate3d(${-L * fe}px,0,0)`;
   cutR.style.transform = `translate3d(${(W - L) * fe}px,0,0)`;
   view.style.transform = fe ? `translate3d(${-L * fe}px,0,0)` : "";
-  /* the wall copy inside the strip stops at the seam while the page opens, so the right part of the wall (cutR) shows and slides out with the right flap */
-  const tb = document.getElementById("tbg"); if (tb) tb.style.clipPath = fe ? `inset(0 ${(tb.offsetWidth - (innerWidth - (Math.max(innerWidth * .04, 16) + W - L))).toFixed(1)}px 0 0)` : "";
   fold.style.setProperty("--sh", `${-L * fe}px`);
   fold.style.setProperty("--sl", (1 - fe).toFixed(3));
   fold.style.setProperty("--sr", (1 - fe).toFixed(3));
